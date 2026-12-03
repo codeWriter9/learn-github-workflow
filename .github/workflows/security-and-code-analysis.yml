@@ -1,0 +1,31 @@
+name: Security & Code Analysis
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+    branches: [ "main" ]
+  schedule:
+    # Run every Sunday at midnight to catch newly disclosed CVEs
+    - cron: '0/5 * * * *'
+  workflow_dispatch:
+
+
+permissions:
+  contents: read
+  security-events: write
+
+
+jobs:
+  dependency-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      
+        uses: ./.github/actions/setup-java-security
+        with:
+            java-version: '25'
+            fail-on-error: 'false'
