@@ -35,6 +35,13 @@ jobs:
       - name: Maven Dependency Security Audit
         run: mvn org.owasp:dependency-check-maven:check -B -DfailOnError=false
 
+      - name: Upload Security Report
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dependency-check-report
+          path: target/dependency-check-report.html
+
 
 
 
